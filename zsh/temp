@@ -1,1 +1,32 @@
+# Created by newuser for 5.9.2
+# history
+HISTFILE=~/.zsh_history
+HISTSIZE=10000
+SAVEHIST=10000
+setopt SHARE_HISTORY HIST_IGNORE_DUPS
+bindkey -e
+bindkey '^A' beginning-of-line
+bindkey '^E' end-of-line
+bindkey '^[[1;5C' forward-word
+bindkey '^[[1;5D' backward-word
 
+
+# completion
+autoload -Uz compinit && compinit
+zstyle ':completion:*' menu select
+
+# keep your bash habits
+alias ls='ls --color=auto'
+alias ll='ls -la'
+
+# plugins (after: sudo pacman -S zsh-autosuggestions zsh-syntax-highlighting)
+source /usr/share/zsh/plugins/zsh-autosuggestions/zsh-autosuggestions.zsh
+source /usr/share/zsh/plugins/zsh-syntax-highlighting/zsh-syntax-highlighting.zsh
+
+eval "$(starship init zsh)"
+
+fastfetch | tte --frame-rate 180 decrypt --ciphertext-colors 800080 5f00ff 5f5fff --final-gradient-stops DC143C E61F20 FF0000 --final-gradient-direction diagonal --final-gradient-steps 10
+
+# Created by `pipx` on 2026-10-08 11:32:18
+export PATH="$PATH:/home/nurs/.local/bin"
+export PATH=$PATH:~/go/bin
